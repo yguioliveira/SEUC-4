@@ -15,11 +15,13 @@ Desenvolver uma solução capaz de monitorar leituras de pressão hidrodinâmica
 ## 🚀 Funcionalidades
 
 ### 📊 Processamento das leituras
+
 - Registro de múltiplas leituras de pressão;
 - Ajuste automático dos valores conforme regras estabelecidas;
 - Armazenamento e processamento dos dados coletados.
 
 ### 🟢 Classificação automática
+
 As leituras ajustadas são classificadas em três zonas operacionais:
 
 - 🟢 Zona Verde: operação dentro dos parâmetros ideais;
@@ -27,16 +29,19 @@ As leituras ajustadas são classificadas em três zonas operacionais:
 - 🔴 Zona Vermelha: condição crítica.
 
 ### ⚠️ Alertas automáticos
+
 - Identificação de risco de cristalização do fluido;
 - Emissão de alertas para leituras abaixo do limite seguro;
 - Contabilização do número total de alertas emitidos.
 
 ### 🚨 Tratamento de falhas críticas
+
 - Monitoramento de leituras consecutivas na Zona Vermelha;
 - Travamento automático do sistema após duas ocorrências consecutivas;
 - Interrupção preventiva do processamento para preservar a integridade operacional.
 
 ### 📈 Estatísticas finais
+
 Ao final da execução, o sistema apresenta:
 
 - Quantidade de leituras em cada zona;
@@ -57,11 +62,11 @@ Ao final da execução, o sistema apresenta:
 
 ### Classificação das zonas
 
-| Faixa de pressão ajustada | Classificação |
-|---------------------------|---------------|
-| 120 a 180 UPCs | 🟢 Zona Verde |
-| 181 a 250 UPCs ou abaixo de 120 UPCs | 🟡 Zona Amarela |
-| Acima de 250 UPCs | 🔴 Zona Vermelha |
+| Faixa de pressão ajustada             | Classificação    |
+| -------------------------------------- | ----------------- |
+| 120 a 180 UPCs                         | 🟢 Zona Verde      |
+| 181 a 250 UPCs ou abaixo de 120 UPCs   | 🟡 Zona Amarela    |
+| Acima de 250 UPCs                      | 🔴 Zona Vermelha   |
 
 ### Alerta de cristalização
 
@@ -101,33 +106,21 @@ Durante o desenvolvimento deste projeto foram aplicados conceitos como:
 
 1. Clone este repositório:
 
-```bash
-git clone https://github.com/yguioliveira/seuc4.git
+```
+git clone https://github.com/yguioliveira/SEUC-4.git
 ```
 
 2. Acesse a pasta do projeto:
 
-```bash
-cd seuc4
+```
+cd SEUC-4
 ```
 
 3. Execute o programa:
 
-```bash
-python seuc4.py
 ```
-
----
-
-## 📷 Demonstração
-
-Adicione capturas de tela do sistema em execução, como:
-
-- Tela inicial;
-- Processamento das leituras;
-- Exemplo de alerta de cristalização;
-- Exemplo de travamento do sistema;
-- Resultados finais.
+python main.py
+```
 
 ---
 
