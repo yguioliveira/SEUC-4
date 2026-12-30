@@ -1,46 +1,38 @@
-# 📡 SEUC-4
+# SEUC-4
 
 Sistema de monitoramento de pressão hidrodinâmica desenvolvido em Python, responsável por processar leituras, classificar condições operacionais e emitir alertas automáticos para situações críticas.
 
 O projeto simula o funcionamento de um sistema de supervisão industrial, realizando ajustes nos valores recebidos, identificando zonas de operação e interrompendo o processo quando condições perigosas são detectadas.
 
----
+## Funcionalidades
 
-## 🎯 Objetivo
-
-Desenvolver uma solução capaz de monitorar leituras de pressão hidrodinâmica, classificando automaticamente os resultados e auxiliando na identificação de riscos operacionais.
-
----
-
-## 🚀 Funcionalidades
-
-### 📊 Processamento das leituras
+### Processamento das leituras
 
 - Registro de múltiplas leituras de pressão;
 - Ajuste automático dos valores conforme regras estabelecidas;
 - Armazenamento e processamento dos dados coletados.
 
-### 🟢 Classificação automática
+### Classificação automática
 
 As leituras ajustadas são classificadas em três zonas operacionais:
 
-- 🟢 Zona Verde: operação dentro dos parâmetros ideais;
-- 🟡 Zona Amarela: condição de atenção;
-- 🔴 Zona Vermelha: condição crítica.
+- Zona Verde: operação dentro dos parâmetros ideais;
+- Zona Amarela: condição de atenção;
+- Zona Vermelha: condição crítica.
 
-### ⚠️ Alertas automáticos
+### Alertas automáticos
 
 - Identificação de risco de cristalização do fluido;
 - Emissão de alertas para leituras abaixo do limite seguro;
 - Contabilização do número total de alertas emitidos.
 
-### 🚨 Tratamento de falhas críticas
+### Tratamento de falhas críticas
 
 - Monitoramento de leituras consecutivas na Zona Vermelha;
 - Travamento automático do sistema após duas ocorrências consecutivas;
 - Interrupção preventiva do processamento para preservar a integridade operacional.
 
-### 📈 Estatísticas finais
+### Estatísticas finais
 
 Ao final da execução, o sistema apresenta:
 
@@ -51,9 +43,22 @@ Ao final da execução, o sistema apresenta:
 - Percentual de leituras classificadas na Zona Verde;
 - Percentual de leituras realizadas antes do travamento do sistema (quando aplicável).
 
----
+## Exemplo de execução
 
-## ⚙️ Regras implementadas
+Com 6 leituras previstas e as entradas 150, 100, 240 e 240, o sistema trava na quarta. Resumo exibido:
+
+```text
+Leituras na Zona Verde: 1
+Leituras na Zona Amarela: 1
+Leituras na Zona Vermelha: 2
+Alertas de cristalizacao: 1
+Media das pressoes ajustadas: 189.60 UPCs
+Menor pressao registrada: 100.00 UPCs
+% na Zona Verde: 25.00%
+Percentual de leituras realizadas: 66.67%
+```
+
+## Regras implementadas
 
 ### Ajuste da pressão
 
@@ -62,11 +67,11 @@ Ao final da execução, o sistema apresenta:
 
 ### Classificação das zonas
 
-| Faixa de pressão ajustada             | Classificação    |
-| -------------------------------------- | ----------------- |
-| 120 a 180 UPCs                         | 🟢 Zona Verde      |
-| 181 a 250 UPCs ou abaixo de 120 UPCs   | 🟡 Zona Amarela    |
-| Acima de 250 UPCs                      | 🔴 Zona Vermelha   |
+| Faixa de pressão ajustada            | Classificação |
+| ------------------------------------ | ------------- |
+| 120 a 180 UPCs                       | Zona Verde    |
+| 181 a 250 UPCs ou abaixo de 120 UPCs | Zona Amarela  |
+| Acima de 250 UPCs                    | Zona Vermelha |
 
 ### Alerta de cristalização
 
@@ -76,33 +81,14 @@ O alerta é emitido quando a pressão ajustada fica abaixo de **120 UPCs**, indi
 
 O sistema é encerrado automaticamente após o registro de **duas leituras consecutivas na Zona Vermelha**.
 
----
-
-## 🛠️ Tecnologias utilizadas
+## Tecnologias utilizadas
 
 - Python 3
 - Bibliotecas padrão do Python:
   - `os`
   - `time`
-- VS Code
 
----
-
-## 🧠 Conceitos aplicados
-
-Durante o desenvolvimento deste projeto foram aplicados conceitos como:
-
-- Estruturas condicionais;
-- Estruturas de repetição;
-- Modularização por funções;
-- Definição e utilização de constantes;
-- Tratamento de cenários críticos;
-- Processamento e análise de dados;
-- Simulação de sistemas de monitoramento.
-
----
-
-## ▶️ Como executar
+## Como executar
 
 1. Clone este repositório:
 
@@ -122,14 +108,16 @@ cd SEUC-4
 python main.py
 ```
 
----
-
-## 🎓 Contexto acadêmico
+## Contexto acadêmico
 
 Projeto desenvolvido como atividade acadêmica do curso de Engenharia de Software da Pontifícia Universidade Católica de Campinas (PUC Campinas).
 
----
+## Limitações
 
-## 📚 Aprendizados
+- É uma simulação acadêmica, sem ligação com sensores ou equipamentos reais.
+- A menor pressão exibida é o valor informado, enquanto a média usa os valores ajustados.
+- Entradas não numéricas encerram o programa.
 
-Este projeto contribuiu para o desenvolvimento de habilidades relacionadas ao processamento de dados, implementação de regras de classificação, identificação de situações críticas e construção de sistemas capazes de auxiliar na tomada de decisão em cenários simulados de monitoramento industrial.
+## Licença
+
+[MIT](LICENSE)
